@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zunara — Nairobi Community Access Network (Dec 2026)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #F6F7FB;
+      color: #111827;
+    }
+
+    .card-soft {
+      background: #FFFFFF;
+      border-radius: 22px;
+      box-shadow: 0 10px 28px -8px rgba(17, 24, 39, 0.07), 0 2px 6px -1px rgba(17, 24, 39, 0.04);
+      border: 1px solid rgba(17, 24, 39, 0.04);
+    }
+
+    .lined-paper-card {
+      background-color: #FFFFFF;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 27px,
+        rgba(203, 213, 225, 0.35) 28px
+      );
+      border-radius: 22px;
+      box-shadow: 0 10px 28px -8px rgba(17, 24, 39, 0.07), 0 2px 6px -1px rgba(17, 24, 39, 0.04);
+      border: 1px solid rgba(17, 24, 39, 0.05);
+    }
+
+    .brand-purple-btn {
+      background: linear-gradient(90deg, #8B5CF6 0%, #6D28D9 100%);
+    }
+
+    .sponsor-bar-gradient {
+      background: linear-gradient(90deg, #F59E0B 0%, #EC4899 52%, #7C3AED 100%);
+    }
+
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-modal {
+      animation: modalIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen w-full bg-[#F6F7FB] text-[#111827]">
+
+  <div class="max-w-[1440px] mx-auto px-3 sm:px-6 pt-4">
+    <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white border border-gray-200 px-4 py-3 shadow-sm">
+      <div><div class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Zunara demo</div><div class="font-bold text-gray-900">Manager / operator view <span class="text-xs font-semibold text-gray-400">· illustrative simulated data · proposed Nairobi pilot</span></div></div>
+      <div class="flex flex-wrap gap-2"><a href="index.html" class="rounded-xl border border-gray-200 px-3 py-2 text-sm font-bold text-gray-700">Demo home</a><a href="user.html" class="rounded-xl bg-emerald-600 px-3 py-2 text-sm font-bold text-white">Open user experience →</a></div>
+    </div>
+  </div>
+
+  <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-4 sm:py-6"><div class="mb-4 rounded-xl border border-rose-100 bg-rose-50 px-4 py-3 text-sm text-rose-950"><strong>Zunara · Community-first menstrual health social enterprise.</strong> Proposed Nairobi pilot areas: Kibera, Korogocho and Kiamaiko. Dashboard figures and machine statuses are simulated; these are not live installations or confirmed partners.</div>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN SHELL: LEFT MENU SIDEBAR + COLORFUL WORKSPACE                    -->
+    <!-- ===================================================================== -->
+    <div class="flex flex-col lg:flex-row gap-5 items-start">
+
+      <!-- LEFT SIDEBAR -->
+      <aside id="left-sidebar" class="w-full lg:w-[235px] shrink-0 card-soft p-4">
+        <!-- Top MENU Header -->
+        <div class="flex items-center justify-between px-3 pt-1 pb-4">
+          <div onclick="switchView('dashboard')" class="cursor-pointer flex items-center space-x-2.5">
+            <svg class="w-5 h-5 text-[#10B981]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="4" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <line x1="13" y1="8.5" x2="17" y2="8.5" />
+              <line x1="7" y1="14" x2="17" y2="14" />
+            </svg>
+            <span class="text-[#059669] text-[13px] font-extrabold tracking-wider uppercase">MENU</span>
+          </div>
+
+          <span class="text-[11px] font-extrabold bg-[#F3E8FF] text-[#7C3AED] px-2.5 py-0.5 rounded-full">
+            Dec 2026
+          </span>
+        </div>
+
+        <nav class="space-y-1.5" id="sidebar-nav">
+          <!-- Dashboard -->
+          <button onclick="switchView('dashboard')" data-nav="dashboard" class="nav-item w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-left brand-purple-btn text-white shadow-sm transition-all">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+              <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+              <rect x="8" y="18" width="8" height="4" rx="1" />
+            </svg>
+            <span class="text-[14.5px] font-bold">Dashboard</span>
+          </button>
+
+          <!-- Machines -->
+          <button onclick="switchView('machines')" data-nav="machines" class="nav-item w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-left text-[#1F2937] hover:bg-gray-50 transition-all">
+            <svg class="w-5 h-5 shrink-0 text-[#10B981]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+              <line x1="8" y1="13" x2="16" y2="13" />
+              <line x1="8" y1="17" x2="13" y2="17" />
+            </svg>
+            <span class="text-[14.5px] font-bold">Machines</span>
+          </button>
+
+          <!-- Transactions -->
+          <button onclick="switchView('transactions')" data-nav="transactions" class="nav-item w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-left text-[#1F2937] hover:bg-gray-50 transition-all">
+            <svg class="w-5 h-5 shrink-0 text-[#10B981]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <line x1="8" y1="10" x2="16" y2="10" />
+              <line x1="8" y1="14" x2="16" y2="14" />
+            </svg>
+            <span class="text-[14.5px] font-bold">Transactions</span>
+          </button>
+
+          <!-- Products -->
+          <button onclick="switchView('products')" data-nav="products" class="nav-item w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-left text-[#1F2937] hover:bg-gray-50 transition-all">
+            <svg class="w-5 h-5 shrink-0 text-[#10B981]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="11" width="14" height="10" rx="2" />
+              <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+            </svg>
+            <span class="text-[14.5px] font-bold">Products</span>
+          </button>
+
+          <!-- Sponsor a Girl -->
+          <button onclick="switchView('sponsor')" data-nav="sponsor" class="nav-item w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-left text-[#1F2937] hover:bg-gray-50 transition-all">
+            <svg class="w-5 h-5 shrink-0 text-[#EC4899]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg>
+            <span class="text-[14.5px] font-bold">Sponsor a Girl</span>
+          </button>
+
+          <!-- Reports -->
+          <button onclick="switchView('reports')" data-nav="reports" class="nav-item w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-left text-[#1F2937] hover:bg-gray-50 transition-all">
+            <svg class="w-5 h-5 shrink-0 text-[#10B981]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+              <polyline points="9 12 11 14 15 10" />
+            </svg>
+            <span class="text-[14.5px] font-bold">Reports</span>
+          </button>
+
+          <!-- Analytics -->
+          <button onclick="switchView('analytics')" data-nav="analytics" class="nav-item w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-left text-[#1F2937] hover:bg-gray-50 transition-all">
+            <svg class="w-5 h-5 shrink-0 text-[#10B981]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 22 22 22" />
+              <line x1="7" y1="15" x2="17" y2="15" />
+            </svg>
+            <span class="text-[14.5px] font-bold">Analytics</span>
+          </button>
+
+          <!-- Inventory -->
+          <button onclick="switchView('inventory')" data-nav="inventory" class="nav-item w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-left text-[#1F2937] hover:bg-gray-50 transition-all">
+            <svg class="w-5 h-5 shrink-0 text-[#10B981]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            <span class="text-[14.5px] font-bold">Inventory</span>
+          </button>
+
+          <!-- Settings -->
+          <button onclick="switchView('settings')" data-nav="settings" class="nav-item w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl text-left text-[#1F2937] hover:bg-gray-50 transition-all">
+            <svg class="w-5 h-5 shrink-0 text-[#10B981]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+            </svg>
+            <span class="text-[14.5px] font-bold">Settings</span>
+          </button>
+        </nav>
+
+        <!-- Hub Status Footer inside Sidebar -->
+        <div class="mt-6 pt-4 border-t border-gray-100 px-2">
+          <div class="text-[11px] font-bold text-gray-400 uppercase">Operator Hub</div>
+          <div class="text-xs font-extrabold text-[#111827] mt-0.5">Nairobi Community &bull; Dec 2026</div>
+          <div class="text-[11px] font-semibold text-[#059669] mt-0.5">Operator: JM (Online)</div>
+        </div>
+      </aside>
+
+      <!-- =================================================================== -->
+      <!-- RIGHT COLORFUL WORKSPACE                                            -->
+      <!-- =================================================================== -->
+      <main class="flex-1 min-w-0 w-full">
+
+        <!-- ================================================================= -->
+        <!-- PRIMARY VIEW: COLORFUL OPERATOR DASHBOARD                         -->
+        <!-- ================================================================= -->
+        <section id="view-dashboard" class="space-y-5">
+
+          <!-- TOP 4 PASTEL KPI CARDS -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+
+            <!-- Card 1: Pastel Pink — Total Pads Sold -->
+            <div onclick="switchView('products')" class="cursor-pointer rounded-[22px] bg-[#FAD2E1] p-6 flex flex-col items-center text-center shadow-sm hover:translate-y-[-2px] transition-transform">
+              <div class="text-[#DB2777] mb-2">
+                <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="10" width="14" height="11" rx="2.5" />
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                  <circle cx="12" cy="15.5" r="1.5" />
+                </svg>
+              </div>
+              <div class="text-[#1F2937] text-[13.5px] font-bold">Total Pads Sold</div>
+              <div id="kpi-pads-sold" class="text-[#111827] text-[34px] sm:text-[38px] font-black tracking-tight leading-tight my-1">
+                12,840
+              </div>
+              <div class="text-[#059669] text-[13px] font-extrabold mt-0.5">
+                +12% from Nov 2026
+              </div>
+            </div>
+
+            <!-- Card 2: Pastel Mint — Total Revenue KES -->
+            <div onclick="switchView('transactions')" class="cursor-pointer rounded-[22px] bg-[#BCEEE1] p-6 flex flex-col items-center text-center shadow-sm hover:translate-y-[-2px] transition-transform">
+              <div class="text-[#059669] mb-2">
+                <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="6" width="20" height="12" rx="2.5" />
+                  <circle cx="12" cy="12" r="2.8" />
+                  <line x1="6" y1="12" x2="6.01" y2="12" />
+                  <line x1="18" y1="12" x2="18.01" y2="12" />
+                </svg>
+              </div>
+              <div class="text-[#1F2937] text-[13.5px] font-bold">Total Revenue KES</div>
+              <div id="kpi-revenue" class="text-[#111827] text-[30px] sm:text-[34px] font-black tracking-tight leading-tight my-1.5">
+                KES 384,500
+              </div>
+              <div class="text-[#059669] text-[13px] font-extrabold mt-0.5">
+                +8% from Nov 2026
+              </div>
+            </div>
+
+            <!-- Card 3: Pastel Lavender — Machines Online -->
+            <div onclick="switchView('machines')" class="cursor-pointer rounded-[22px] bg-[#D8C7F9] p-6 flex flex-col items-center text-center shadow-sm hover:translate-y-[-2px] transition-transform">
+              <div class="text-[#6D28D9] mb-2">
+                <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 10.5a10 10 0 0 1 14 0" />
+                  <path d="M8.5 13.5a5.5 5.5 0 0 1 7 0" />
+                  <rect x="7" y="16" width="10" height="5" rx="1.5" />
+                  <line x1="10" y1="18.5" x2="14" y2="18.5" />
+                </svg>
+              </div>
+              <div class="text-[#1F2937] text-[13.5px] font-bold">Machines Online</div>
+              <div id="kpi-machines" class="text-[#111827] text-[34px] sm:text-[38px] font-black tracking-tight leading-tight my-1">
+                4/4
+              </div>
+              <div class="text-[#6D28D9] text-[13px] font-extrabold mt-0.5">
+                All operational
+              </div>
+            </div>
+
+            <!-- Card 4: Pastel Peach — Sponsor a Girl Fund -->
+            <div onclick="switchView('sponsor')" class="cursor-pointer rounded-[22px] bg-[#FED7C3] p-6 flex flex-col items-center text-center shadow-sm hover:translate-y-[-2px] transition-transform">
+              <div class="text-[#EA580C] mb-2">
+                <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+              </div>
+              <div class="text-[#1F2937] text-[13.5px] font-bold">Sponsor a Girl Fund</div>
+              <div id="kpi-sponsor-fund" class="text-[#111827] text-[32px] sm:text-[36px] font-black tracking-tight leading-tight my-1">
+                KES 72,300
+              </div>
+              <div id="kpi-sponsor-goal-pct" class="text-[#6D28D9] text-[13px] font-extrabold mt-0.5">
+                68% of goal
+              </div>
+            </div>
+
+          </div>
+
+          <!-- BOTTOM WORKSPACE: LINED-PAPER TABLE (LEFT) + COLORED STACKED CARDS (RIGHT) -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
+
+            <!-- LEFT (7 cols): Transactions Per Machine (Lined Paper Card) -->
+            <div class="xl:col-span-7 lined-paper-card p-6 sm:p-7 flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <h2 class="text-[#111827] text-[24px] sm:text-[28px] font-black tracking-tight">
+                    Transactions Per Machine
+                  </h2>
+                  <button onclick="openSimulateVendingModal()" class="text-xs font-extrabold bg-[#F3E8FF] text-[#6D28D9] px-3 py-1.5 rounded-xl hover:bg-[#E9D5FF] transition">
+                    + Log Machine Vend
+                  </button>
+                </div>
+                <p class="text-[#374151] text-[14.5px] font-medium mb-5">
+                  Overview for Dec 2026 &bull; Nairobi Community Hub
+                </p>
+
+                <!-- Inner Rounded Table Box -->
+                <div class="bg-white/95 rounded-[18px] border border-gray-200/80 shadow-xs overflow-hidden">
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                      <thead>
+                        <tr class="bg-[#F9EFEF] text-[#9A6B78] text-[14px] font-bold border-b border-gray-200/70">
+                          <th class="py-3.5 pl-6 pr-3">Machine</th>
+                          <th class="py-3.5 px-3 text-center">Coins</th>
+                          <th class="py-3.5 px-3 text-center">Mobile Money</th>
+                          <th class="py-3.5 pr-6 pl-3 text-center">Trade-Ins</th>
+                        </tr>
+                      </thead>
+                      <tbody id="machine-tx-tbody" class="divide-y divide-gray-200/75 text-[16px] sm:text-[17px] font-extrabold text-[#111827]">
+                        <!-- Populated dynamically -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-xs font-bold text-[#4B5563] mt-5 pt-2">
+                <span>Click any machine row (ZNR-001 – ZNR-004) to inspect cartridge telemetry</span>
+                <span id="table-total-summary" class="text-[#6D28D9] font-extrabold">Total: 1,001 vends</span>
+              </div>
+            </div>
+
+            <!-- RIGHT (5 cols): Products + Sponsor a Girl + Reports -->
+            <div class="xl:col-span-5 card-soft p-5 sm:p-6 flex flex-col justify-between space-y-4">
+
+              <!-- 1. Products (Available SKUs) -->
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <div>
+                    <h2 class="text-[#111827] text-[20px] font-black tracking-tight leading-tight">
+                      Products
+                    </h2>
+                    <p class="text-[#4B5563] text-[13px] font-semibold">
+                      Available SKUs (Pads ONLY)
+                    </p>
+                  </div>
+                  <button onclick="switchView('inventory')" class="text-xs font-extrabold text-[#6D28D9] hover:underline">
+                    + Restock
+                  </button>
+                </div>
+
+                <div id="dashboard-products-list" class="space-y-2.5">
+                  <!-- Populated dynamically -->
+                </div>
+              </div>
+
+              <!-- 2. Sponsor a Girl (Soft Peach Box) -->
+              <div class="rounded-[18px] bg-[#FED7C3] p-4 sm:p-5">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-[#111827] text-[18px] font-black">Sponsor a Girl</h3>
+                  <button onclick="openSponsorModal()" class="text-xs font-extrabold bg-white/80 hover:bg-white text-[#EA580C] px-3 py-1 rounded-lg transition">
+                    + Sponsor Now
+                  </button>
+                </div>
+                <p class="text-[#374151] text-[12.5px] font-semibold mt-0.5">
+                  Progress for December 2026
+                </p>
+
+                <div class="flex items-center justify-between mt-3 mb-1.5">
+                  <span id="sponsor-pct-label" class="text-[#111827] text-[16px] font-black">68% sponsored</span>
+                  <span id="sponsor-girls-label" class="text-[#1F2937] text-[13.5px] font-bold">34 of 50 girls</span>
+                </div>
+
+                <!-- Gradient Progress Bar -->
+                <div class="w-full h-3 bg-white/75 rounded-full overflow-hidden">
+                  <div id="sponsor-progress-fill" class="h-full sponsor-bar-gradient rounded-full transition-all duration-500" style="width: 68%"></div>
+                </div>
+
+                <div id="sponsor-raised-goal-label" class="text-[#1F2937] text-[13px] font-bold mt-2">
+                  KES 72,300 raised of KES 106,000 goal
+                </div>
+              </div>
+
+              <!-- 3. Reports (Soft Lavender Box) -->
+              <div class="rounded-[18px] bg-[#E5D9FA] p-4 flex items-center justify-between gap-3">
+                <div class="flex items-center space-x-3 min-w-0">
+                  <div class="text-[#6D28D9] shrink-0">
+                    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="4" y="10" width="3" height="10" rx="1" />
+                      <rect x="10.5" y="5" width="3" height="15" rx="1" />
+                      <rect x="17" y="13" width="3" height="7" rx="1" />
+                    </svg>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-[#111827] text-[16px] font-black leading-tight">Reports</div>
+                    <div class="text-[#1F2937] text-[12.5px] font-bold truncate">December 2026 Report Ready</div>
+                    <div class="text-[#4B5563] text-[11px] font-medium truncate">Download PDF summary and impact insights</div>
+                  </div>
+                </div>
+
+                <button onclick="showToast('Downloaded Zunara_December_2026_Report.pdf')" class="shrink-0 brand-purple-btn hover:opacity-95 text-white text-[12.5px] font-extrabold px-4 py-2.5 rounded-xl shadow-xs transition">
+                  Download Report
+                </button>
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SUB-VIEW: MACHINES NETWORK                                        -->
+        <!-- ================================================================= -->
+        <section id="view-machines" class="hidden space-y-5">
+          <div class="card-soft p-6 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="text-2xl font-black text-[#111827]">Nairobi Community Access Points (Dec 2026)</h2>
+              <p class="text-sm text-[#4B5563] font-medium mt-0.5">Live telemetry, payment mix &amp; pad cartridge levels across ZNR-001 to ZNR-004</p>
+            </div>
+            <button onclick="openSimulateVendingModal()" class="brand-purple-btn text-white text-sm font-extrabold px-5 py-2.5 rounded-xl shadow-sm">
+              + Log Machine Vend
+            </button>
+          </div>
+          <div id="machines-detail-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SUB-VIEW: TRANSACTIONS LEDGER                                     -->
+        <!-- ================================================================= -->
+        <section id="view-transactions" class="hidden space-y-5">
+          <div class="card-soft p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <div>
+                <h2 class="text-2xl font-black text-[#111827]">Network Transactions — Dec 2026</h2>
+                <p class="text-sm text-[#4B5563] font-medium">Real-time feed of Coins, Mobile Money &amp; Trade-In redemptions</p>
+              </div>
+              <div class="flex items-center space-x-2">
+                <button onclick="filterTxType('ALL')" class="px-3 py-1.5 rounded-xl bg-[#111827] text-white text-xs font-extrabold">All</button>
+                <button onclick="filterTxType('Coins')" class="px-3 py-1.5 rounded-xl bg-[#FAD2E1] text-[#DB2777] text-xs font-extrabold">Coins</button>
+                <button onclick="filterTxType('Mobile Money')" class="px-3 py-1.5 rounded-xl bg-[#BCEEE1] text-[#059669] text-xs font-extrabold">Mobile Money</button>
+                <button onclick="filterTxType('Trade-In')" class="px-3 py-1.5 rounded-xl bg-[#D8C7F9] text-[#6D28D9] text-xs font-extrabold">Trade-Ins</button>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-gray-200 text-xs font-extrabold text-[#4B5563] uppercase">
+                    <th class="py-3 pr-3">Tx ID</th>
+                    <th class="py-3 px-3">Machine</th>
+                    <th class="py-3 px-3">Payment Channel</th>
+                    <th class="py-3 px-3">Pad Dispensed</th>
+                    <th class="py-3 px-3">Amount / Credit</th>
+                    <th class="py-3 pl-3 text-right">Time (Dec 2026)</th>
+                  </tr>
+                </thead>
+                <tbody id="full-tx-list" class="divide-y divide-gray-100 text-sm font-semibold"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SUB-VIEW: PRODUCTS (PADS ONLY)                                    -->
+        <!-- ================================================================= -->
+        <section id="view-products" class="hidden space-y-5">
+          <div class="card-soft p-6">
+            <h2 class="text-2xl font-black text-[#111827]">Product Catalogue — Pads ONLY (Dec 2026)</h2>
+            <p class="text-sm text-[#4B5563] font-medium mt-0.5 mb-5">Exclusive menstrual hygiene SKUs stocked across Nairobi Community smart dispensers</p>
+            <div id="products-manage-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SUB-VIEW: SPONSOR A GIRL                                          -->
+        <!-- ================================================================= -->
+        <section id="view-sponsor" class="hidden space-y-5">
+          <div class="card-soft p-6 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="text-2xl font-black text-[#111827]">Sponsor a Girl — USSD &amp; Community Fund (Dec 2026)</h2>
+              <p class="text-sm text-[#4B5563] font-medium mt-0.5">Track USSD donor contributions, claimed vouchers &amp; pending free pad allocations</p>
+            </div>
+            <button onclick="openSponsorModal()" class="brand-purple-btn text-white text-sm font-extrabold px-5 py-3 rounded-xl shadow-sm">
+              + Record USSD Sponsorship
+            </button>
+          </div>
+          <div id="sponsor-donors-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SUB-VIEW: REPORTS                                                 -->
+        <!-- ================================================================= -->
+        <section id="view-reports" class="hidden space-y-5">
+          <div class="card-soft p-6">
+            <h2 class="text-2xl font-black text-[#111827]">Operator Network Reports (Dec 2026)</h2>
+            <p class="text-sm text-[#4B5563] font-medium mt-0.5 mb-5">Downloadable daily, weekly &amp; monthly reconciliation statements for Nairobi Community</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="rounded-2xl bg-[#FAD2E1]/60 p-5">
+                <span class="text-xs font-extrabold text-[#DB2777] uppercase">Monthly Summary</span>
+                <h3 class="text-lg font-extrabold mt-1">Dec 2026 Revenue &amp; Vending</h3>
+                <p class="text-xs text-[#374151] mt-1 mb-4">12,840 pads sold &bull; KES 384,500 gross across ZNR-001 to ZNR-004.</p>
+                <button onclick="showToast('Exported Dec_2026_Zunara_Revenue.csv')" class="w-full py-2.5 rounded-xl bg-[#DB2777] text-white text-xs font-extrabold">Export CSV</button>
+              </div>
+              <div class="rounded-2xl bg-[#D8C7F9]/60 p-5">
+                <span class="text-xs font-extrabold text-[#6D28D9] uppercase">Equity &amp; Impact</span>
+                <h3 class="text-lg font-extrabold mt-1">Sponsor a Girl USSD Audit</h3>
+                <p class="text-xs text-[#374151] mt-1 mb-4">34 of 50 girls sponsored &bull; KES 72,300 disbursed via zero-smartphone USSD.</p>
+                <button onclick="showToast('Exported Dec_2026_Sponsor_Audit.pdf')" class="w-full py-2.5 rounded-xl bg-[#6D28D9] text-white text-xs font-extrabold">Download PDF</button>
+              </div>
+              <div class="rounded-2xl bg-[#BCEEE1]/60 p-5">
+                <span class="text-xs font-extrabold text-[#059669] uppercase">Circular Economy</span>
+                <h3 class="text-lg font-extrabold mt-1">Fish &amp; Plastic Trade-In Log</h3>
+                <p class="text-xs text-[#374151] mt-1 mb-4">106 illustrative trade-in transactions across the proposed Nairobi pilot network.</p>
+                <button onclick="showToast('Exported Dec_2026_TradeIn_Impact.csv')" class="w-full py-2.5 rounded-xl bg-[#059669] text-white text-xs font-extrabold">Export CSV</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SUB-VIEW: ANALYTICS                                               -->
+        <!-- ================================================================= -->
+        <section id="view-analytics" class="hidden space-y-5">
+          <div class="card-soft p-6">
+            <h2 class="text-2xl font-black text-[#111827]">Socio-Economic Payment Channel Insights (Dec 2026)</h2>
+            <p class="text-sm text-[#4B5563] font-medium mt-0.5 mb-5">Operator intelligence for deploying Trade-In &amp; Sponsor a Girl subsidies where coin reliance is highest</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="rounded-2xl bg-[#FAD2E1] p-5">
+                <div class="text-xs font-extrabold text-[#DB2777] uppercase">Coins (No-Phone Access)</div>
+                <div class="text-3xl font-black text-[#111827] mt-1">46.6%</div>
+                <p class="text-xs text-[#1F2937] font-medium mt-2">466 coin vends led by <strong>ZNR-003 (140)</strong> &amp; <strong>ZNR-001 (128)</strong>.</p>
+              </div>
+              <div class="rounded-2xl bg-[#BCEEE1] p-5">
+                <div class="text-xs font-extrabold text-[#059669] uppercase">Mobile Money (M-Pesa)</div>
+                <div class="text-3xl font-black text-[#111827] mt-1">36.7%</div>
+                <p class="text-xs text-[#1F2937] font-medium mt-2">367 illustrative feature-phone M-Pesa transactions across 4 proposed Nairobi pilot points.</p>
+              </div>
+              <div class="rounded-2xl bg-[#D8C7F9] p-5">
+                <div class="text-xs font-extrabold text-[#6D28D9] uppercase">Waste Trade-Ins</div>
+                <div class="text-3xl font-black text-[#111827] mt-1">16.7%</div>
+                <p class="text-xs text-[#1F2937] font-medium mt-2">106 packs redeemed via plastic &amp; fish-waste recycling credits with zero cash.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SUB-VIEW: INVENTORY                                               -->
+        <!-- ================================================================= -->
+        <section id="view-inventory" class="hidden space-y-5">
+          <div class="card-soft p-6">
+            <h2 class="text-2xl font-black text-[#111827]">Warehouse &amp; Machine Cartridge Inventory (Dec 2026)</h2>
+            <p class="text-sm text-[#4B5563] font-medium mt-0.5 mb-5">Click "+50 Restock" on any SKU to replenish Nairobi Community stock immediately</p>
+            <div id="inventory-rows" class="space-y-3"></div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SUB-VIEW: SETTINGS                                                -->
+        <!-- ================================================================= -->
+        <section id="view-settings" class="hidden space-y-5">
+          <div class="card-soft p-6 max-w-2xl">
+            <h2 class="text-2xl font-black text-[#111827]">Operator Control Room Settings (Dec 2026)</h2>
+            <div class="mt-4 space-y-4 text-sm">
+              <div class="flex justify-between py-2 border-b border-gray-100">
+                <span class="text-[#4B5563] font-semibold">Operator Account</span>
+                <span class="font-extrabold">JM &mdash; Nairobi Community Network Lead</span>
+              </div>
+              <div class="flex justify-between py-2 border-b border-gray-100">
+                <span class="text-[#4B5563] font-semibold">USSD Sponsor Gateway</span>
+                <span class="font-extrabold text-[#059669]">*384*2026# (Active)</span>
+              </div>
+              <div class="flex justify-between py-2 border-b border-gray-100">
+                <span class="text-[#4B5563] font-semibold">Reporting Period</span>
+                <span class="font-extrabold">December 2026</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL DIALOG -->
+  <div id="modal-overlay" class="hidden fixed inset-0 z-50 bg-gray-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div id="modal-content" class="bg-white rounded-[24px] max-w-md w-full p-6 shadow-2xl animate-modal"></div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-banner" class="pointer-events-none opacity-0 transition-all duration-300 fixed bottom-5 right-5 z-50 bg-[#111827] text-white text-xs font-extrabold px-4 py-3 rounded-2xl shadow-xl flex items-center space-x-2">
+    <span class="w-2.5 h-2.5 rounded-full bg-[#10B981]"></span>
+    <span id="toast-msg">Updated</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CYCLE-DROP DEC 2026 COLORFUL OPERATOR STATE
+    // =========================================================================
+    const networkState = {
+      activeView: 'dashboard',
+      txFilter: 'ALL',
+      totalPadsSold: 12840,
+      totalRevenue: 384500,
+      sponsorFund: 72300,
+      sponsorGoal: 106000,
+      girlsSponsored: 34,
+      girlsGoal: 50,
+      machines: [
+        { id: 'ZNR-001', site: 'Kibera Community Centre (proposed)', status: 'Online', coins: 128, mobileMoney: 95, tradeIns: 24, stockPct: 86 },
+        { id: 'ZNR-002', site: 'Korogocho Community Point (proposed)', status: 'Online', coins: 102, mobileMoney: 87, tradeIns: 24, stockPct: 81 },
+        { id: 'ZNR-003', site: 'Kiamaiko Community Point (proposed)', status: 'Online', coins: 140, mobileMoney: 112, tradeIns: 40, stockPct: 92 },
+        { id: 'ZNR-004', site: 'Kibera Laini Saba Access Point (proposed)', status: 'Online', coins: 96, mobileMoney: 73, tradeIns: 18, stockPct: 77 }
+      ],
+      products: [
+        {
+          id: 'regular',
+          name: 'Regular Pads',
+          stock: 2340,
+          price: 30,
+          bgClass: 'bg-[#FAD2E1]',
+          iconColor: 'text-[#DB2777]'
+        },
+        {
+          id: 'night',
+          name: 'Night Pads',
+          stock: 1120,
+          price: 35,
+          bgClass: 'bg-[#E5D9FA]',
+          iconColor: 'text-[#6D28D9]'
+        },
+        {
+          id: 'sustainable',
+          name: 'Sustainable Pads',
+          stock: 980,
+          price: 40,
+          bgClass: 'bg-[#BCEEE1]',
+          iconColor: 'text-[#059669]'
+        }
+      ],
+      recentTransactions: [
+        { id: 'TX-9104', machine: 'ZNR-003', channel: 'Coins', product: 'Regular Pads', amount: 'KES 30', time: 'Today, 17:12 • Dec 2026' },
+        { id: 'TX-9103', machine: 'ZNR-001', channel: 'Mobile Money', product: 'Night Pads', amount: 'KES 35', time: 'Today, 16:55 • Dec 2026' },
+        { id: 'TX-9102', machine: 'ZNR-003', channel: 'Trade-In', product: 'Sustainable Pads', amount: '2kg Recyclables', time: 'Today, 16:40 • Dec 2026' },
+        { id: 'TX-9101', machine: 'ZNR-002', channel: 'Mobile Money', product: 'Regular Pads', amount: 'KES 30', time: 'Today, 16:18 • Dec 2026' },
+        { id: 'TX-9100', machine: 'ZNR-004', channel: 'Coins', product: 'Sustainable Pads', amount: 'KES 40', time: 'Today, 15:49 • Dec 2026' }
+      ],
+      sponsors: [
+        { name: 'Illustrative Community Sponsor A', channel: 'USSD *384*2026#', amount: 25440, girls: 12, date: 'Dec 2026' },
+        { name: 'Illustrative Institutional Sponsor B', channel: 'M-Pesa Paybill', amount: 29680, girls: 14, date: 'Dec 2026' },
+        { name: 'Illustrative Community Donors', channel: 'USSD Micro-Gifts', amount: 17180, girls: 8, date: 'Dec 2026' }
+      ]
+    };
+
+    // =========================================================================
+    // RENDER FUNCTIONS
+    // =========================================================================
+    function renderAll() {
+      document.getElementById('kpi-pads-sold').textContent = networkState.totalPadsSold.toLocaleString('en-US');
+      document.getElementById('kpi-revenue').textContent = 'KES ' + networkState.totalRevenue.toLocaleString('en-US');
+      const onlineCount = networkState.machines.filter((m) => m.status === 'Online').length;
+      document.getElementById('kpi-machines').textContent = `${onlineCount}/${networkState.machines.length}`;
+      document.getElementById('kpi-sponsor-fund').textContent = 'KES ' + networkState.sponsorFund.toLocaleString('en-US');
+
+      const pct = Math.min(100, Math.round((networkState.sponsorFund / networkState.sponsorGoal) * 100));
+      document.getElementById('kpi-sponsor-goal-pct').textContent = `${pct}% of goal`;
+
+      renderMachineTable();
+      renderProductsSections();
+      renderSponsorSection();
+      renderMachinesDetailView();
+      renderTransactionsView();
+    }
+
+    function renderMachineTable() {
+      const tbody = document.getElementById('machine-tx-tbody');
+      let grandTotal = 0;
+
+      tbody.innerHTML = networkState.machines
+        .map((m) => {
+          grandTotal += m.coins + m.mobileMoney + m.tradeIns;
+          return `
+            <tr onclick="openMachineDetail('${m.id}')" class="cursor-pointer hover:bg-[#FAF5FF] transition">
+              <td class="py-4 pl-6 pr-3 font-extrabold text-[#111827]">${m.id}</td>
+              <td class="py-4 px-3 text-center">${m.coins}</td>
+              <td class="py-4 px-3 text-center">${m.mobileMoney}</td>
+              <td class="py-4 pr-6 pl-3 text-center">${m.tradeIns}</td>
+            </tr>
+          `;
+        })
+        .join('');
+
+      document.getElementById('table-total-summary').textContent = `Total: ${grandTotal.toLocaleString('en-US')} vends`;
+    }
+
+    function renderProductsSections() {
+      const dashList = document.getElementById('dashboard-products-list');
+      dashList.innerHTML = networkState.products
+        .map(
+          (p) => `
+          <div onclick="restockProduct('${p.id}', 50)" title="Click to add +50 packs" class="cursor-pointer rounded-[16px] ${p.bgClass} px-4 py-3 flex items-center space-x-3.5 hover:brightness-[0.98] transition">
+            <div class="${p.iconColor} shrink-0">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="10" width="14" height="11" rx="2.5" />
+                <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                <circle cx="12" cy="15.5" r="1.4" />
+              </svg>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="text-[#111827] text-[15.5px] font-black leading-tight">${p.name}</div>
+              <div class="text-[#374151] text-[12.5px] font-semibold mt-0.5">
+                ${p.stock.toLocaleString('en-US')} in stock &bull; KES ${p.price}/pack
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      const manageGrid = document.getElementById('products-manage-grid');
+      if (manageGrid) {
+        manageGrid.innerHTML = networkState.products
+          .map(
+            (p) => `
+            <div class="rounded-2xl ${p.bgClass} p-5 flex flex-col justify-between">
+              <div>
+                <div class="font-black text-lg text-[#111827]">${p.name}</div>
+                <div class="text-xs font-bold text-[#374151] mt-1">${p.stock.toLocaleString('en-US')} in stock &bull; KES ${p.price}/pack</div>
+              </div>
+              <button onclick="restockProduct('${p.id}', 50)" class="mt-4 w-full py-2.5 rounded-xl bg-white/85 hover:bg-white text-xs font-extrabold text-[#111827]">
+                +50 Restock
+              </button>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      const invRows = document.getElementById('inventory-rows');
+      if (invRows) {
+        invRows.innerHTML = networkState.products
+          .map(
+            (p) => `
+            <div class="flex items-center justify-between p-4 rounded-2xl ${p.bgClass}">
+              <div>
+                <div class="font-black text-[#111827]">${p.name} <span class="text-xs font-bold text-[#374151]">(KES ${p.price}/pack)</span></div>
+                <div class="text-xs font-bold text-[#374151] mt-0.5">Active across ZNR-001, ZNR-002, ZNR-003, ZNR-004</div>
+              </div>
+              <div class="flex items-center space-x-3">
+                <span class="font-black text-base text-[#111827]">${p.stock.toLocaleString('en-US')} packs</span>
+                <button onclick="restockProduct('${p.id}', 50)" class="brand-purple-btn text-white text-xs font-extrabold px-3.5 py-2 rounded-xl">+50 Restock</button>
+              </div>
+            </div>
+          `
+          )
+          .join('');
+      }
+    }
+
+    function renderSponsorSection() {
+      const pct = Math.min(100, Math.round((networkState.sponsorFund / networkState.sponsorGoal) * 100));
+      document.getElementById('sponsor-pct-label').textContent = `${pct}% sponsored`;
+      document.getElementById('sponsor-girls-label').textContent = `${networkState.girlsSponsored} of ${networkState.girlsGoal} girls`;
+      document.getElementById('sponsor-progress-fill').style.width = `${pct}%`;
+      document.getElementById('sponsor-raised-goal-label').textContent = `KES ${networkState.sponsorFund.toLocaleString('en-US')} raised of KES ${networkState.sponsorGoal.toLocaleString('en-US')} goal`;
+
+      const donorsList = document.getElementById('sponsor-donors-list');
+      if (donorsList) {
+        donorsList.innerHTML = networkState.sponsors
+          .map(
+            (s) => `
+            <div class="rounded-2xl bg-[#FED7C3]/70 p-5 flex items-center justify-between">
+              <div>
+                <div class="font-extrabold text-[#111827]">${s.name}</div>
+                <div class="text-xs text-[#374151] font-semibold mt-0.5">${s.channel} &bull; ${s.date}</div>
+              </div>
+              <div class="text-right">
+                <div class="font-black text-[#111827]">KES ${s.amount.toLocaleString('en-US')}</div>
+                <div class="text-xs font-extrabold text-[#6D28D9]">${s.girls} girls sponsored</div>
+              </div>
+            </div>
+          `
+          )
+          .join('');
+      }
+    }
+
+    function renderMachinesDetailView() {
+      const grid = document.getElementById('machines-detail-grid');
+      if (!grid) return;
+      grid.innerHTML = networkState.machines
+        .map((m) => {
+          const total = m.coins + m.mobileMoney + m.tradeIns;
+          return `
+            <div class="card-soft p-5">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <span class="text-xs font-extrabold text-[#6D28D9] uppercase">${m.id}</span>
+                  <h3 class="text-lg font-black text-[#111827]">${m.site}</h3>
+                </div>
+                <span class="bg-[#BCEEE1] text-[#059669] text-xs font-extrabold px-3 py-1 rounded-full">${m.status}</span>
+              </div>
+              <div class="grid grid-cols-4 gap-2 text-center my-3">
+                <div class="bg-[#FAD2E1] rounded-xl p-2.5">
+                  <div class="text-[11px] font-bold text-[#DB2777]">Coins</div>
+                  <div class="text-base font-black text-[#111827]">${m.coins}</div>
+                </div>
+                <div class="bg-[#BCEEE1] rounded-xl p-2.5">
+                  <div class="text-[11px] font-bold text-[#059669]">M-Pesa</div>
+                  <div class="text-base font-black text-[#111827]">${m.mobileMoney}</div>
+                </div>
+                <div class="bg-[#D8C7F9] rounded-xl p-2.5">
+                  <div class="text-[11px] font-bold text-[#6D28D9]">Trade-Ins</div>
+                  <div class="text-base font-black text-[#111827]">${m.tradeIns}</div>
+                </div>
+                <div class="bg-[#FED7C3] rounded-xl p-2.5">
+                  <div class="text-[11px] font-bold text-[#EA580C]">Total</div>
+                  <div class="text-base font-black text-[#111827]">${total}</div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-xs font-bold text-[#4B5563]">
+                <span>Cartridge Fill: ${m.stockPct}%</span>
+                <button onclick="openMachineDetail('${m.id}')" class="text-[#6D28D9] font-extrabold hover:underline">Inspect Kiosk &rarr;</button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function renderTransactionsView() {
+      const list = document.getElementById('full-tx-list');
+      if (!list) return;
+      const filtered =
+        networkState.txFilter === 'ALL'
+          ? networkState.recentTransactions
+          : networkState.recentTransactions.filter((t) => t.channel === networkState.txFilter);
+
+      list.innerHTML = filtered
+        .map((t) => {
+          const pill =
+            t.channel === 'Coins'
+              ? 'bg-[#FAD2E1] text-[#DB2777]'
+              : t.channel === 'Mobile Money'
+              ? 'bg-[#BCEEE1] text-[#059669]'
+              : 'bg-[#D8C7F9] text-[#6D28D9]';
+          return `
+            <tr>
+              <td class="py-3 pr-3 font-extrabold text-[#111827]">${t.id}</td>
+              <td class="py-3 px-3 font-bold">${t.machine}</td>
+              <td class="py-3 px-3"><span class="${pill} text-xs font-extrabold px-2.5 py-1 rounded-lg">${t.channel}</span></td>
+              <td class="py-3 px-3">${t.product}</td>
+              <td class="py-3 px-3 font-extrabold text-[#111827]">${t.amount}</td>
+              <td class="py-3 pl-3 text-right text-xs text-[#4B5563]">${t.time}</td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    // =========================================================================
+    // NAVIGATION & INTERACTIONS
+    // =========================================================================
+    function switchView(viewName) {
+      networkState.activeView = viewName;
+      const allViews = ['dashboard', 'machines', 'transactions', 'products', 'sponsor', 'reports', 'analytics', 'inventory', 'settings'];
+      allViews.forEach((v) => {
+        const el = document.getElementById('view-' + v);
+        if (el) el.classList.toggle('hidden', v !== viewName);
+      });
+
+      document.querySelectorAll('.nav-item').forEach((btn) => {
+        const target = btn.getAttribute('data-nav');
+        if (target === viewName) {
+          btn.classList.add('brand-purple-btn', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-[#1F2937]', 'hover:bg-gray-50');
+        } else {
+          btn.classList.remove('brand-purple-btn', 'text-white', 'shadow-sm');
+          btn.classList.add('text-[#1F2937]', 'hover:bg-gray-50');
+        }
+      });
+    }
+
+    function filterTxType(type) {
+      networkState.txFilter = type;
+      renderTransactionsView();
+    }
+
+    function restockProduct(id, qty) {
+      const prod = networkState.products.find((p) => p.id === id);
+      if (!prod) return;
+      prod.stock += qty;
+      renderProductsSections();
+      showToast(`Restocked +${qty} packs of ${prod.name} (${prod.stock.toLocaleString('en-US')} in stock)`);
+    }
+
+    function openSponsorModal() {
+      const overlay = document.getElementById('modal-overlay');
+      const content = document.getElementById('modal-content');
+      content.innerHTML = `
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-xl font-black text-[#111827]">+ Sponsor a Girl (Dec 2026)</h3>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-gray-100 font-bold text-gray-600">&times;</button>
+        </div>
+        <p class="text-xs text-[#4B5563] mb-4">Record a USSD (*384*2026#) or M-Pesa sponsorship contribution. Each KES 2,120 sponsors a girl with free pad access at any Nairobi Community kiosk.</p>
+        <form onsubmit="submitSponsorship(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-extrabold text-[#1F2937] mb-1">Sponsor / Donor Name</label>
+            <input id="sp-name" type="text" required value="Nairobi Community Community Donor" class="w-full rounded-xl border border-gray-200 p-3 text-sm font-bold text-[#111827]" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-[#1F2937] mb-1">Contribution Amount (KES)</label>
+            <input id="sp-amt" type="number" min="100" step="50" required value="6360" class="w-full rounded-xl border border-gray-200 p-3 text-base font-black text-[#111827]" />
+          </div>
+          <button type="submit" class="w-full brand-purple-btn text-white font-extrabold py-3.5 rounded-2xl shadow-md">
+            Credit Sponsor a Girl Fund
+          </button>
+        </form>
+      `;
+      overlay.classList.remove('hidden');
+    }
+
+    function submitSponsorship(e) {
+      e.preventDefault();
+      const name = document.getElementById('sp-name').value.trim() || 'Community Sponsor';
+      const amt = Math.max(100, parseInt(document.getElementById('sp-amt').value, 10) || 2120);
+      const newGirls = Math.max(1, Math.round(amt / 2120));
+
+      networkState.sponsorFund += amt;
+      networkState.girlsSponsored = Math.min(networkState.girlsGoal, networkState.girlsSponsored + newGirls);
+      networkState.sponsors.unshift({
+        name,
+        channel: 'USSD *384*2026#',
+        amount: amt,
+        girls: newGirls,
+        date: 'Dec 2026'
+      });
+
+      closeModal();
+      renderAll();
+      showToast(`Added KES ${amt.toLocaleString('en-US')} (+${newGirls} girls sponsored)!`);
+    }
+
+    function openSimulateVendingModal() {
+      const overlay = document.getElementById('modal-overlay');
+      const content = document.getElementById('modal-content');
+      content.innerHTML = `
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-xl font-black text-[#111827]">Log Machine Transaction</h3>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-gray-100 font-bold text-gray-600">&times;</button>
+        </div>
+        <form onsubmit="submitMachineVend(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-extrabold text-[#1F2937] mb-1">Machine ID</label>
+            <select id="vend-machine" class="w-full rounded-xl border border-gray-200 p-3 text-sm font-bold">
+              <option value="ZNR-001">ZNR-001 (Kibera Community Centre)</option>
+              <option value="ZNR-002">ZNR-002 (Korogocho Community Point)</option>
+              <option value="ZNR-003">ZNR-003 (Kiamaiko Community Point)</option>
+              <option value="ZNR-004">ZNR-004 (Kibera Laini Saba Access Point)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-[#1F2937] mb-1">Girl's Access Channel (No Smartphone Needed)</label>
+            <select id="vend-channel" class="w-full rounded-xl border border-gray-200 p-3 text-sm font-bold">
+              <option value="Coins">Coins (Physical Coin Slot)</option>
+              <option value="Mobile Money">Mobile Money (Feature Phone M-Pesa)</option>
+              <option value="Trade-In">Trade-In (Recyclables Credit)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-[#1F2937] mb-1">Pad Type Dispensed</label>
+            <select id="vend-product" class="w-full rounded-xl border border-gray-200 p-3 text-sm font-bold">
+              <option value="regular">Regular Pads (KES 30/pack)</option>
+              <option value="night">Night Pads (KES 35/pack)</option>
+              <option value="sustainable">Sustainable Pads (KES 40/pack)</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full brand-purple-btn text-white font-extrabold py-3.5 rounded-2xl shadow-md">
+            Record Machine Dispense
+          </button>
+        </form>
+      `;
+      overlay.classList.remove('hidden');
+    }
+
+    function submitMachineVend(e) {
+      e.preventDefault();
+      const mId = document.getElementById('vend-machine').value;
+      const channel = document.getElementById('vend-channel').value;
+      const prodId = document.getElementById('vend-product').value;
+
+      const machine = networkState.machines.find((m) => m.id === mId);
+      const prod = networkState.products.find((p) => p.id === prodId);
+
+      if (machine) {
+        if (channel === 'Coins') machine.coins += 1;
+        else if (channel === 'Mobile Money') machine.mobileMoney += 1;
+        else machine.tradeIns += 1;
+      }
+
+      if (prod && prod.stock > 0) {
+        prod.stock -= 1;
+      }
+
+      networkState.totalPadsSold += 1;
+      if (channel !== 'Trade-In' && prod) {
+        networkState.totalRevenue += prod.price;
+      }
+
+      networkState.recentTransactions.unshift({
+        id: 'TX-' + Math.floor(9105 + Math.random() * 800),
+        machine: mId,
+        channel,
+        product: prod.name,
+        amount: channel === 'Trade-In' ? 'Waste Credit' : `KES ${prod.price}`,
+        time: 'Just now • Dec 2026'
+      });
+
+      closeModal();
+      renderAll();
+      showToast(`${mId}: Dispensed ${prod.name} via ${channel}`);
+    }
+
+    function openMachineDetail(machineId) {
+      const m = networkState.machines.find((item) => item.id === machineId);
+      if (!m) return;
+      const total = m.coins + m.mobileMoney + m.tradeIns;
+      const overlay = document.getElementById('modal-overlay');
+      const content = document.getElementById('modal-content');
+      content.innerHTML = `
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <span class="text-xs font-extrabold text-[#6D28D9] uppercase">${m.id} &bull; ${m.status}</span>
+            <h3 class="text-xl font-black text-[#111827]">${m.site}</h3>
+          </div>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-gray-100 font-bold text-gray-600">&times;</button>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5 my-4 text-center">
+          <div class="bg-[#FAD2E1] p-3 rounded-2xl">
+            <div class="text-xs font-bold text-[#DB2777]">Coins</div>
+            <div class="text-xl font-black text-[#111827] mt-0.5">${m.coins}</div>
+          </div>
+          <div class="bg-[#BCEEE1] p-3 rounded-2xl">
+            <div class="text-xs font-bold text-[#059669]">Mobile Money</div>
+            <div class="text-xl font-black text-[#111827] mt-0.5">${m.mobileMoney}</div>
+          </div>
+          <div class="bg-[#D8C7F9] p-3 rounded-2xl">
+            <div class="text-xs font-bold text-[#6D28D9]">Trade-Ins</div>
+            <div class="text-xl font-black text-[#111827] mt-0.5">${m.tradeIns}</div>
+          </div>
+        </div>
+        <div class="text-xs text-[#4B5563] font-semibold mb-4">
+          Total Dec 2026 transactions: <strong class="text-[#111827]">${total}</strong> &bull; Cartridge level: <strong class="text-[#059669]">${m.stockPct}%</strong>
+        </div>
+        <button onclick="closeModal()" class="w-full py-3 rounded-2xl brand-purple-btn text-white text-sm font-extrabold">Done</button>
+      `;
+      overlay.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.add('hidden');
+    }
+
+    document.getElementById('modal-overlay').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-overlay') closeModal();
+    });
+
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-msg').textContent = msg;
+      banner.classList.remove('opacity-0');
+      clearTimeout(window._cdToast);
+      window._cdToast = setTimeout(() => banner.classList.add('opacity-0'), 2800);
+    }
+
+    // Boot Colorful Dashboard
+    renderAll();
+  </script>
+</body>
+</html>
