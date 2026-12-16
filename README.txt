@@ -1,17 +1,24 @@
-ZUNARA — DUAL-MARKET INTERACTIVE CONCEPT DEMO
+ZUNARA — INTERACTIVE CONCEPT PROTOTYPE
 
-Open index.html first. It introduces two service models using one proposed dispensing network:
-- Zunara Workplace: convenient paid access in corporate washrooms, universities, hotels, malls and other facilities.
-- Zunara Access: affordable, subsidised or sponsored menstrual products through community and institutional partners. Proposed community pilot areas: Kibera, Korogocho and Kiamaiko, Nairobi.
+Files
+- index.html: Zunara landing page and explanation of the two access models.
+- user.html: interactive single-item dispenser simulation with Workplace and Community Access modes, multi-item basket, quantity controls, illustrative per-item prices, payment/access selection and a visual machine mock-up.
+- manager.html: illustrative operator dashboard. Stock quantities are expressed as individual units. All metrics, transactions, machine statuses and site records are mock data.
 
-Files:
-- index.html: landing page introducing both markets.
-- user.html: interactive vending-machine simulation with product selection, quantity, payment/access routes and separate Workplace/Community catalogues. Medicated menstrual comfort patches are shown only as a proposed workplace-only SKU.
-- manager.html: illustrative operator dashboard for inventory, transactions, machines and sponsored access.
+Core model
+Zunara is exploring one menstrual-care dispensing network with two access models:
+1. Zunara Workplace: commercial convenience in offices, universities, hotels, malls and other facilities.
+2. Zunara Access: affordable, subsidised or sponsored access through community and institutional partners.
 
-IMPORTANT LIMITATIONS
-This is a front-end concept prototype using simulated data. It has no live backend, database, authentication, M-Pesa/payment gateway, IoT connection, inventory synchronisation, physical machine or actual dispensing. Prices and dashboard figures are illustrative, not validated market prices or live sales. Workplace-only medicated comfort patches are a placeholder concept; any real procurement or sale would require product-specific regulatory, pharmacy, safety and legal review.
+The concept focuses on individually wrapped, manufacturer-sealed products dispensed as single units rather than full retail packs. Potential catalogue items include regular and overnight pads, tampons, super tampons and pantyliners. A proposed comfort-patch category is visible only in Workplace mode and must not be treated as an approved product: product-specific regulatory, pharmacy, safety, procurement and legal review is required before any sale.
 
-The proposed community locations are not confirmed installations or partnerships. Corporate and community deployment models remain to be validated with users and institutional buyers.
+Potential Nairobi community pilot areas: Kibera, Korogocho and Kiamaiko. These are proposed locations only; no installation or partnership is claimed.
 
-To publish: upload the complete zunara_demo folder to a static host such as Netlify Drop. The index page links to both the vending simulation and manager dashboard.
+Prototype limitations
+- Front-end demonstration only; no live backend, database, authentication, IoT hardware, payment gateway, mobile-money integration, inventory sensor or physical dispensing is connected.
+- All prices are illustrative interface assumptions, not supplier quotations or validated retail prices. Confirm supplier availability, individual-unit packaging and unit economics before setting prices.
+- Product cards represent individual sealed items. Do not open multipacks and place loose products in a machine. Validate manufacturer packaging, labelling, hygiene and supply formats.
+- The manager dashboard contains illustrative sample figures only. Do not present its KPIs as traction or live operating performance.
+- The interface is not a regulatory or medical product approval.
+
+To preview: open index.html in a browser. For hosting, upload the contents of this folder to Netlify Drop or replace the corresponding files in the connected GitHub repository.

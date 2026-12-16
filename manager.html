@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zunara — Nairobi Community Access Network (Dec 2026)</title>
+  <title>Zunara — Illustrative Operator Dashboard</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -66,12 +66,14 @@
 
   <div class="max-w-[1440px] mx-auto px-3 sm:px-6 pt-4">
     <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white border border-gray-200 px-4 py-3 shadow-sm">
-      <div><div class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Zunara demo</div><div class="font-bold text-gray-900">Manager / operator view <span class="text-xs font-semibold text-gray-400">· illustrative simulated data · proposed Nairobi pilot</span></div></div>
+      <div><div class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Zunara demo</div><div class="font-bold text-gray-900">Manager / operator view <span class="text-xs font-semibold text-gray-400">· simulated data</span></div></div>
       <div class="flex flex-wrap gap-2"><a href="index.html" class="rounded-xl border border-gray-200 px-3 py-2 text-sm font-bold text-gray-700">Demo home</a><a href="user.html" class="rounded-xl bg-emerald-600 px-3 py-2 text-sm font-bold text-white">Open user experience →</a></div>
     </div>
   </div>
 
-  <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-4 sm:py-6"><div class="mb-4 rounded-xl border border-rose-100 bg-rose-50 px-4 py-3 text-sm text-rose-950"><strong>Zunara · Menstrual product dispensing for workplaces and communities.</strong> Dual-market concept: workplace convenience and sponsored community access. Proposed community pilot areas: Kibera, Korogocho and Kiamaiko. Dashboard figures and machine statuses are simulated; these are not live installations or confirmed partners.</div>
+  <div class="max-w-[1440px] mx-auto px-3 sm:px-6 pt-2"><div class="rounded-xl border border-amber-200 bg-amber-50 text-amber-900 px-4 py-3 text-xs font-semibold">Prototype dashboard: all figures, transactions, inventory and machine statuses are illustrative sample data, not live operations. Stock is counted in individual sealed units, not packs. Workplace and community access share one proposed network; comfort patches are a proposed Workplace-only category requiring regulatory and safety review.</div></div>
+
+  <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-4 sm:py-6">
 
     <!-- ===================================================================== -->
     <!-- MAIN SHELL: LEFT MENU SIDEBAR + COLORFUL WORKSPACE                    -->
@@ -185,7 +187,7 @@
         <!-- Hub Status Footer inside Sidebar -->
         <div class="mt-6 pt-4 border-t border-gray-100 px-2">
           <div class="text-[11px] font-bold text-gray-400 uppercase">Operator Hub</div>
-          <div class="text-xs font-extrabold text-[#111827] mt-0.5">Workplace + Community Network &bull; Dec 2026</div>
+          <div class="text-xs font-extrabold text-[#111827] mt-0.5">Nairobi concept network · sample data</div>
           <div class="text-[11px] font-semibold text-[#059669] mt-0.5">Operator: JM (Online)</div>
         </div>
       </aside>
@@ -292,7 +294,7 @@
                   </button>
                 </div>
                 <p class="text-[#374151] text-[14.5px] font-medium mb-5">
-                  Illustrative operations across workplace and community settings
+                  Illustrative overview · Nairobi concept network
                 </p>
 
                 <!-- Inner Rounded Table Box -->
@@ -316,7 +318,7 @@
               </div>
 
               <div class="flex items-center justify-between text-xs font-bold text-[#4B5563] mt-5 pt-2">
-                <span>Click any machine row (ZNR-001 – ZNR-004) to inspect cartridge telemetry</span>
+                <span>Click any machine row (ZN-001 – ZN-004) to inspect cartridge telemetry</span>
                 <span id="table-total-summary" class="text-[#6D28D9] font-extrabold">Total: 1,001 vends</span>
               </div>
             </div>
@@ -389,7 +391,7 @@
                   </div>
                 </div>
 
-                <button onclick="showToast('Downloaded Zunara_December_2026_Report.pdf')" class="shrink-0 brand-purple-btn hover:opacity-95 text-white text-[12.5px] font-extrabold px-4 py-2.5 rounded-xl shadow-xs transition">
+                <button onclick="showToast('Downloaded Zunara_Illustrative_Report.pdf')" class="shrink-0 brand-purple-btn hover:opacity-95 text-white text-[12.5px] font-extrabold px-4 py-2.5 rounded-xl shadow-xs transition">
                   Download Report
                 </button>
               </div>
@@ -405,8 +407,8 @@
         <section id="view-machines" class="hidden space-y-5">
           <div class="card-soft p-6 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 class="text-2xl font-black text-[#111827]">Dispenser Network — Workplace & Community (Dec 2026)</h2>
-              <p class="text-sm text-[#4B5563] font-medium mt-0.5">Live telemetry, payment mix &amp; pad cartridge levels across ZNR-001 to ZNR-004</p>
+              <h2 class="text-2xl font-black text-[#111827]">Zunara Dispenser Network · Illustrative</h2>
+              <p class="text-sm text-[#4B5563] font-medium mt-0.5">Live telemetry, payment mix &amp; individual-unit stock levels across ZN-001 to ZN-004</p>
             </div>
             <button onclick="openSimulateVendingModal()" class="brand-purple-btn text-white text-sm font-extrabold px-5 py-2.5 rounded-xl shadow-sm">
               + Log Machine Vend
@@ -439,7 +441,7 @@
                     <th class="py-3 pr-3">Tx ID</th>
                     <th class="py-3 px-3">Machine</th>
                     <th class="py-3 px-3">Payment Channel</th>
-                    <th class="py-3 px-3">Pad Dispensed</th>
+                    <th class="py-3 px-3">Item Dispensed</th>
                     <th class="py-3 px-3">Amount / Credit</th>
                     <th class="py-3 pl-3 text-right">Time (Dec 2026)</th>
                   </tr>
@@ -455,8 +457,8 @@
         <!-- ================================================================= -->
         <section id="view-products" class="hidden space-y-5">
           <div class="card-soft p-6">
-            <h2 class="text-2xl font-black text-[#111827]">Product Catalogue — Menstrual Care & Workplace Extras (Dec 2026)</h2>
-            <p class="text-sm text-[#4B5563] font-medium mt-0.5 mb-5">Illustrative catalogue: core menstrual products for both markets; selected workplace-only extras require regulatory and procurement review.</p>
+            <h2 class="text-2xl font-black text-[#111827]">Product Catalogue — Individual Units</h2>
+            <p class="text-sm text-[#4B5563] font-medium mt-0.5 mb-5">Individual menstrual-care units across Workplace and Access modes</p>
             <div id="products-manage-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
           </div>
         </section>
@@ -467,7 +469,7 @@
         <section id="view-sponsor" class="hidden space-y-5">
           <div class="card-soft p-6 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 class="text-2xl font-black text-[#111827]">Sponsored Access — Community & Institutional Fund (Dec 2026)</h2>
+              <h2 class="text-2xl font-black text-[#111827]">Sponsor a Girl — USSD &amp; Community Fund (Dec 2026)</h2>
               <p class="text-sm text-[#4B5563] font-medium mt-0.5">Track USSD donor contributions, claimed vouchers &amp; pending free pad allocations</p>
             </div>
             <button onclick="openSponsorModal()" class="brand-purple-btn text-white text-sm font-extrabold px-5 py-3 rounded-xl shadow-sm">
@@ -483,13 +485,13 @@
         <section id="view-reports" class="hidden space-y-5">
           <div class="card-soft p-6">
             <h2 class="text-2xl font-black text-[#111827]">Operator Network Reports (Dec 2026)</h2>
-            <p class="text-sm text-[#4B5563] font-medium mt-0.5 mb-5">Downloadable daily, weekly &amp; monthly reconciliation statements for Nairobi Community</p>
+            <p class="text-sm text-[#4B5563] font-medium mt-0.5 mb-5">Illustrative daily, weekly &amp; monthly reconciliation views</p>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div class="rounded-2xl bg-[#FAD2E1]/60 p-5">
                 <span class="text-xs font-extrabold text-[#DB2777] uppercase">Monthly Summary</span>
                 <h3 class="text-lg font-extrabold mt-1">Dec 2026 Revenue &amp; Vending</h3>
-                <p class="text-xs text-[#374151] mt-1 mb-4">12,840 pads sold &bull; KES 384,500 gross across ZNR-001 to ZNR-004.</p>
-                <button onclick="showToast('Exported Dec_2026_Zunara_Revenue.csv')" class="w-full py-2.5 rounded-xl bg-[#DB2777] text-white text-xs font-extrabold">Export CSV</button>
+                <p class="text-xs text-[#374151] mt-1 mb-4">12,840 individual items dispensed &bull; KES 384,500 gross across ZN-001 to ZN-004.</p>
+                <button onclick="showToast('Exported Zunara_Illustrative_Revenue.csv')" class="w-full py-2.5 rounded-xl bg-[#DB2777] text-white text-xs font-extrabold">Export CSV</button>
               </div>
               <div class="rounded-2xl bg-[#D8C7F9]/60 p-5">
                 <span class="text-xs font-extrabold text-[#6D28D9] uppercase">Equity &amp; Impact</span>
@@ -500,7 +502,7 @@
               <div class="rounded-2xl bg-[#BCEEE1]/60 p-5">
                 <span class="text-xs font-extrabold text-[#059669] uppercase">Circular Economy</span>
                 <h3 class="text-lg font-extrabold mt-1">Fish &amp; Plastic Trade-In Log</h3>
-                <p class="text-xs text-[#374151] mt-1 mb-4">106 illustrative trade-in transactions across the proposed Nairobi pilot network.</p>
+                <p class="text-xs text-[#374151] mt-1 mb-4">106 Trade-In vends verified at sample community hubs.</p>
                 <button onclick="showToast('Exported Dec_2026_TradeIn_Impact.csv')" class="w-full py-2.5 rounded-xl bg-[#059669] text-white text-xs font-extrabold">Export CSV</button>
               </div>
             </div>
@@ -518,17 +520,17 @@
               <div class="rounded-2xl bg-[#FAD2E1] p-5">
                 <div class="text-xs font-extrabold text-[#DB2777] uppercase">Coins (No-Phone Access)</div>
                 <div class="text-3xl font-black text-[#111827] mt-1">46.6%</div>
-                <p class="text-xs text-[#1F2937] font-medium mt-2">466 coin vends led by <strong>ZNR-003 (140)</strong> &amp; <strong>ZNR-001 (128)</strong>.</p>
+                <p class="text-xs text-[#1F2937] font-medium mt-2">466 coin vends led by <strong>ZN-003 (140)</strong> &amp; <strong>ZN-001 (128)</strong>.</p>
               </div>
               <div class="rounded-2xl bg-[#BCEEE1] p-5">
                 <div class="text-xs font-extrabold text-[#059669] uppercase">Mobile Money (M-Pesa)</div>
                 <div class="text-3xl font-black text-[#111827] mt-1">36.7%</div>
-                <p class="text-xs text-[#1F2937] font-medium mt-2">367 illustrative feature-phone M-Pesa transactions across 4 proposed Nairobi pilot points.</p>
+                <p class="text-xs text-[#1F2937] font-medium mt-2">367 feature-phone M-Pesa vends across all 4 sample stations.</p>
               </div>
               <div class="rounded-2xl bg-[#D8C7F9] p-5">
                 <div class="text-xs font-extrabold text-[#6D28D9] uppercase">Waste Trade-Ins</div>
                 <div class="text-3xl font-black text-[#111827] mt-1">16.7%</div>
-                <p class="text-xs text-[#1F2937] font-medium mt-2">106 packs redeemed via plastic &amp; fish-waste recycling credits with zero cash.</p>
+                <p class="text-xs text-[#1F2937] font-medium mt-2">Illustrative individual-unit sponsored redemptions; no live records are connected.</p>
               </div>
             </div>
           </div>
@@ -540,7 +542,7 @@
         <section id="view-inventory" class="hidden space-y-5">
           <div class="card-soft p-6">
             <h2 class="text-2xl font-black text-[#111827]">Warehouse &amp; Machine Cartridge Inventory (Dec 2026)</h2>
-            <p class="text-sm text-[#4B5563] font-medium mt-0.5 mb-5">Click "+50 Restock" on any SKU to replenish Nairobi Community stock immediately</p>
+            <p class="text-sm text-[#4B5563] font-medium mt-0.5 mb-5">Click "+50 Restock" to simulate adding 50 individual units to sample inventory</p>
             <div id="inventory-rows" class="space-y-3"></div>
           </div>
         </section>
@@ -554,7 +556,7 @@
             <div class="mt-4 space-y-4 text-sm">
               <div class="flex justify-between py-2 border-b border-gray-100">
                 <span class="text-[#4B5563] font-semibold">Operator Account</span>
-                <span class="font-extrabold">JM &mdash; Nairobi Community Network Lead</span>
+                <span class="font-extrabold">JM &mdash; Nairobi concept network Network Lead</span>
               </div>
               <div class="flex justify-between py-2 border-b border-gray-100">
                 <span class="text-[#4B5563] font-semibold">USSD Sponsor Gateway</span>
@@ -597,48 +599,30 @@
       girlsSponsored: 34,
       girlsGoal: 50,
       machines: [
-        { id: 'ZNR-001', site: 'Kibera Community Centre (proposed)', status: 'Online', coins: 128, mobileMoney: 95, tradeIns: 24, stockPct: 86 },
-        { id: 'ZNR-002', site: 'Korogocho Community Point (proposed)', status: 'Online', coins: 102, mobileMoney: 87, tradeIns: 24, stockPct: 81 },
-        { id: 'ZNR-003', site: 'Kiamaiko Community Point (proposed)', status: 'Online', coins: 140, mobileMoney: 112, tradeIns: 40, stockPct: 92 },
-        { id: 'ZNR-004', site: 'Kibera Laini Saba Access Point (proposed)', status: 'Online', coins: 96, mobileMoney: 73, tradeIns: 18, stockPct: 77 }
+        { id: 'ZN-001', site: 'Workplace demo site', status: 'Online', coins: 128, mobileMoney: 95, tradeIns: 24, stockPct: 86 },
+        { id: 'ZN-002', site: 'Kibera · proposed community pilot', status: 'Online', coins: 102, mobileMoney: 87, tradeIns: 24, stockPct: 81 },
+        { id: 'ZN-003', site: 'Korogocho · proposed community pilot', status: 'Online', coins: 140, mobileMoney: 112, tradeIns: 40, stockPct: 92 },
+        { id: 'ZN-004', site: 'Kiamaiko · proposed community pilot', status: 'Online', coins: 96, mobileMoney: 73, tradeIns: 18, stockPct: 77 }
       ],
       products: [
-        {
-          id: 'regular',
-          name: 'Regular Pads',
-          stock: 2340,
-          price: 30,
-          bgClass: 'bg-[#FAD2E1]',
-          iconColor: 'text-[#DB2777]'
-        },
-        {
-          id: 'night',
-          name: 'Night Pads',
-          stock: 1120,
-          price: 35,
-          bgClass: 'bg-[#E5D9FA]',
-          iconColor: 'text-[#6D28D9]'
-        },
-        {
-          id: 'sustainable',
-          name: 'Sustainable Pads',
-          stock: 980,
-          price: 40,
-          bgClass: 'bg-[#BCEEE1]',
-          iconColor: 'text-[#059669]'
-        }
+        { id: 'regular', name: 'Regular Pad · single sealed unit', stock: 2340, price: 10, bgClass: 'bg-[#FAD2E1]', iconColor: 'text-[#DB2777]' },
+        { id: 'night', name: 'Overnight Pad · single sealed unit', stock: 1120, price: 15, bgClass: 'bg-[#E5D9FA]', iconColor: 'text-[#6D28D9]' },
+        { id: 'sustainable', name: 'Pantyliner · single sealed unit', stock: 980, price: 8, bgClass: 'bg-[#BCEEE1]', iconColor: 'text-[#059669]' },
+        { id: 'tampon', name: 'Tampon · single sealed unit', stock: 760, price: 15, bgClass: 'bg-[#FCE7F3]', iconColor: 'text-[#BE185D]' },
+        { id: 'super', name: 'Super Tampon · single sealed unit', stock: 420, price: 18, bgClass: 'bg-[#F3E8FF]', iconColor: 'text-[#7E22CE]' },
+        { id: 'patch', name: 'Comfort Patch · proposed Workplace SKU only', stock: 120, price: 50, bgClass: 'bg-[#FEF3C7]', iconColor: 'text-[#B45309]' }
       ],
       recentTransactions: [
-        { id: 'TX-9104', machine: 'ZNR-003', channel: 'Coins', product: 'Regular Pads', amount: 'KES 30', time: 'Today, 17:12 • Dec 2026' },
-        { id: 'TX-9103', machine: 'ZNR-001', channel: 'Mobile Money', product: 'Night Pads', amount: 'KES 35', time: 'Today, 16:55 • Dec 2026' },
-        { id: 'TX-9102', machine: 'ZNR-003', channel: 'Trade-In', product: 'Sustainable Pads', amount: '2kg Recyclables', time: 'Today, 16:40 • Dec 2026' },
-        { id: 'TX-9101', machine: 'ZNR-002', channel: 'Mobile Money', product: 'Regular Pads', amount: 'KES 30', time: 'Today, 16:18 • Dec 2026' },
-        { id: 'TX-9100', machine: 'ZNR-004', channel: 'Coins', product: 'Sustainable Pads', amount: 'KES 40', time: 'Today, 15:49 • Dec 2026' }
+        { id: 'TX-9104', machine: 'ZN-003', channel: 'Coins', product: 'Regular Pads', amount: 'KES 30', time: 'Today, 17:12 • Dec 2026' },
+        { id: 'TX-9103', machine: 'ZN-001', channel: 'Mobile Money', product: 'Night Pads', amount: 'KES 35', time: 'Today, 16:55 • Dec 2026' },
+        { id: 'TX-9102', machine: 'ZN-003', channel: 'Trade-In', product: 'Sustainable Pads', amount: '2kg Fish Waste', time: 'Today, 16:40 • Dec 2026' },
+        { id: 'TX-9101', machine: 'ZN-002', channel: 'Mobile Money', product: 'Regular Pads', amount: 'KES 30', time: 'Today, 16:18 • Dec 2026' },
+        { id: 'TX-9100', machine: 'ZN-004', channel: 'Coins', product: 'Sustainable Pads', amount: 'KES 40', time: 'Today, 15:49 • Dec 2026' }
       ],
       sponsors: [
-        { name: 'Illustrative Community Sponsor A', channel: 'USSD *384*2026#', amount: 25440, girls: 12, date: 'Dec 2026' },
-        { name: 'Illustrative Institutional Sponsor B', channel: 'M-Pesa Paybill', amount: 29680, girls: 14, date: 'Dec 2026' },
-        { name: 'Illustrative Community Donors', channel: 'USSD Micro-Gifts', amount: 17180, girls: 8, date: 'Dec 2026' }
+        { name: 'Community Sponsor (sample)', channel: 'USSD *384*2026#', amount: 25440, girls: 12, date: 'Dec 2026' },
+        { name: 'Lake Basin Rotary Club', channel: 'M-Pesa Paybill', amount: 29680, girls: 14, date: 'Dec 2026' },
+        { name: 'Community USSD Donors', channel: 'USSD Micro-Gifts', amount: 17180, girls: 8, date: 'Dec 2026' }
       ]
     };
 
@@ -688,7 +672,7 @@
       dashList.innerHTML = networkState.products
         .map(
           (p) => `
-          <div onclick="restockProduct('${p.id}', 50)" title="Click to add +50 packs" class="cursor-pointer rounded-[16px] ${p.bgClass} px-4 py-3 flex items-center space-x-3.5 hover:brightness-[0.98] transition">
+          <div onclick="restockProduct('${p.id}', 50)" title="Click to add +50 individual units" class="cursor-pointer rounded-[16px] ${p.bgClass} px-4 py-3 flex items-center space-x-3.5 hover:brightness-[0.98] transition">
             <div class="${p.iconColor} shrink-0">
               <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="5" y="10" width="14" height="11" rx="2.5" />
@@ -699,7 +683,7 @@
             <div class="min-w-0 flex-1">
               <div class="text-[#111827] text-[15.5px] font-black leading-tight">${p.name}</div>
               <div class="text-[#374151] text-[12.5px] font-semibold mt-0.5">
-                ${p.stock.toLocaleString('en-US')} in stock &bull; KES ${p.price}/pack
+                ${p.stock.toLocaleString('en-US')} in stock &bull; KES ${p.price}/item
               </div>
             </div>
           </div>
@@ -715,7 +699,7 @@
             <div class="rounded-2xl ${p.bgClass} p-5 flex flex-col justify-between">
               <div>
                 <div class="font-black text-lg text-[#111827]">${p.name}</div>
-                <div class="text-xs font-bold text-[#374151] mt-1">${p.stock.toLocaleString('en-US')} in stock &bull; KES ${p.price}/pack</div>
+                <div class="text-xs font-bold text-[#374151] mt-1">${p.stock.toLocaleString('en-US')} in stock &bull; KES ${p.price}/item</div>
               </div>
               <button onclick="restockProduct('${p.id}', 50)" class="mt-4 w-full py-2.5 rounded-xl bg-white/85 hover:bg-white text-xs font-extrabold text-[#111827]">
                 +50 Restock
@@ -733,11 +717,11 @@
             (p) => `
             <div class="flex items-center justify-between p-4 rounded-2xl ${p.bgClass}">
               <div>
-                <div class="font-black text-[#111827]">${p.name} <span class="text-xs font-bold text-[#374151]">(KES ${p.price}/pack)</span></div>
-                <div class="text-xs font-bold text-[#374151] mt-0.5">Active across ZNR-001, ZNR-002, ZNR-003, ZNR-004</div>
+                <div class="font-black text-[#111827]">${p.name} <span class="text-xs font-bold text-[#374151]">(KES ${p.price}/item)</span></div>
+                <div class="text-xs font-bold text-[#374151] mt-0.5">Active across ZN-001, ZN-002, ZN-003, ZN-004</div>
               </div>
               <div class="flex items-center space-x-3">
-                <span class="font-black text-base text-[#111827]">${p.stock.toLocaleString('en-US')} packs</span>
+                <span class="font-black text-base text-[#111827]">${p.stock.toLocaleString('en-US')} individual units</span>
                 <button onclick="restockProduct('${p.id}', 50)" class="brand-purple-btn text-white text-xs font-extrabold px-3.5 py-2 rounded-xl">+50 Restock</button>
               </div>
             </div>
@@ -881,7 +865,7 @@
       if (!prod) return;
       prod.stock += qty;
       renderProductsSections();
-      showToast(`Restocked +${qty} packs of ${prod.name} (${prod.stock.toLocaleString('en-US')} in stock)`);
+      showToast(`Restocked +${qty} individual units of ${prod.name} (${prod.stock.toLocaleString('en-US')} in stock)`);
     }
 
     function openSponsorModal() {
@@ -892,11 +876,11 @@
           <h3 class="text-xl font-black text-[#111827]">+ Sponsor a Girl (Dec 2026)</h3>
           <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-gray-100 font-bold text-gray-600">&times;</button>
         </div>
-        <p class="text-xs text-[#4B5563] mb-4">Record a USSD (*384*2026#) or M-Pesa sponsorship contribution. Each KES 2,120 sponsors a girl with free pad access at any Nairobi Community kiosk.</p>
+        <p class="text-xs text-[#4B5563] mb-4">Record a USSD (*384*2026#) or M-Pesa sponsorship contribution. Illustrative sponsorship allocation; actual unit coverage depends on supplier and programme costs.</p>
         <form onsubmit="submitSponsorship(event)" class="space-y-4">
           <div>
             <label class="block text-xs font-extrabold text-[#1F2937] mb-1">Sponsor / Donor Name</label>
-            <input id="sp-name" type="text" required value="Nairobi Community Community Donor" class="w-full rounded-xl border border-gray-200 p-3 text-sm font-bold text-[#111827]" />
+            <input id="sp-name" type="text" required value="Nairobi concept network Community Donor" class="w-full rounded-xl border border-gray-200 p-3 text-sm font-bold text-[#111827]" />
           </div>
           <div>
             <label class="block text-xs font-extrabold text-[#1F2937] mb-1">Contribution Amount (KES)</label>
@@ -943,26 +927,29 @@
           <div>
             <label class="block text-xs font-extrabold text-[#1F2937] mb-1">Machine ID</label>
             <select id="vend-machine" class="w-full rounded-xl border border-gray-200 p-3 text-sm font-bold">
-              <option value="ZNR-001">ZNR-001 (Kibera Community Centre)</option>
-              <option value="ZNR-002">ZNR-002 (Korogocho Community Point)</option>
-              <option value="ZNR-003">ZNR-003 (Kiamaiko Community Point)</option>
-              <option value="ZNR-004">ZNR-004 (Kibera Laini Saba Access Point)</option>
+              <option value="ZN-001">ZN-001 (Workplace demo)</option>
+              <option value="ZN-002">ZN-002 (Kibera · proposed)</option>
+              <option value="ZN-003">ZN-003 (Korogocho · proposed)</option>
+              <option value="ZN-004">ZN-004 (Kiamaiko · proposed)</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-extrabold text-[#1F2937] mb-1">Girl's Access Channel (No Smartphone Needed)</label>
+            <label class="block text-xs font-extrabold text-[#1F2937] mb-1">Customer Payment / Access Channel</label>
             <select id="vend-channel" class="w-full rounded-xl border border-gray-200 p-3 text-sm font-bold">
               <option value="Coins">Coins (Physical Coin Slot)</option>
               <option value="Mobile Money">Mobile Money (Feature Phone M-Pesa)</option>
-              <option value="Trade-In">Trade-In (Recyclables Credit)</option>
+              <option value="Trade-In">Sponsored / Partner Access</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-extrabold text-[#1F2937] mb-1">Pad Type Dispensed</label>
+            <label class="block text-xs font-extrabold text-[#1F2937] mb-1">Individual Product Dispensed</label>
             <select id="vend-product" class="w-full rounded-xl border border-gray-200 p-3 text-sm font-bold">
-              <option value="regular">Regular Pads (KES 30/pack)</option>
-              <option value="night">Night Pads (KES 35/pack)</option>
-              <option value="sustainable">Sustainable Pads (KES 40/pack)</option>
+              <option value="regular">Regular Pad (KES 10/item)</option>
+              <option value="night">Overnight Pad (KES 15/item)</option>
+              <option value="sustainable">Pantyliner (KES 8/item)</option>
+              <option value="tampon">Tampon (KES 15/item)</option>
+              <option value="super">Super Tampon (KES 18/item)</option>
+              <option value="patch">Comfort Patch — proposed Workplace-only (KES 50/item)</option>
             </select>
           </div>
           <button type="submit" class="w-full brand-purple-btn text-white font-extrabold py-3.5 rounded-2xl shadow-md">
