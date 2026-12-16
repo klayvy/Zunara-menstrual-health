@@ -20,5 +20,3 @@ Prototype limitations
 - Product cards represent individual sealed items. Do not open multipacks and place loose products in a machine. Validate manufacturer packaging, labelling, hygiene and supply formats.
 - The manager dashboard contains illustrative sample figures only. Do not present its KPIs as traction or live operating performance.
 - The interface is not a regulatory or medical product approval.
-
-To preview: open index.html in a browser. For hosting, upload the contents of this folder to Netlify Drop or replace the corresponding files in the connected GitHub repository.
